@@ -49,7 +49,7 @@ $ podman exec ds dsconf localhost backend create \
 = Creating PKI LDAP Tree =
 
 ----
-$ podman exec ds ldapadd \
+$ podman exec -i ds ldapadd \
     -H ldap://ds.example.com:3389 \
     -D "cn=Directory Manager" \
     -w Secret.123 \
