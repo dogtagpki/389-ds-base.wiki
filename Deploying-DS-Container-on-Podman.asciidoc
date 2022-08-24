@@ -4,9 +4,13 @@ This page describes the process to deploy a DS container on Podman for PKI serve
 
 = Creating Network =
 
+Create a network for the container, for example:
+
 ----
 $ podman network create example
 ----
+
+Alternatively, use an existing network.
 
 = Creating DS Volume =
 
@@ -83,7 +87,7 @@ $ podman exec ds mkdir -p /data/tls/ca
 
 = Removing DS Container =
 
-If the DS container is no longer needed, it can be removed with the following command:
+If the DS container is no longer needed, it can be removed with the following commands:
 
 ----
 $ podman rm -f ds
