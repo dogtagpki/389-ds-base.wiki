@@ -64,7 +64,7 @@ dc: pki
 EOF
 ----
 
-= Verification =
+= Accessing PKI LDAP Tree =
 
 ----
 $ podman exec ds ldapsearch \
@@ -82,6 +82,8 @@ $ podman exec ds mkdir -p /data/tls/ca
 ----
 
 = Removing DS Container =
+
+If the DS container is no longer needed, it can be removed with the following command:
 
 ----
 $ podman rm -f ds
