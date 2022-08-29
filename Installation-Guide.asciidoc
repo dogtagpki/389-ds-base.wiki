@@ -1,1 +1,1 @@
-* link:Deploying-DS-Container-on-Podman[Deploying DS Container on Podman]
+* link:https://github.com/dogtagpki/pki/wiki/DS-Installation[DS Installation]
