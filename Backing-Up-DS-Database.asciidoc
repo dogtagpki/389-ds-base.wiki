@@ -1,4 +1,16 @@
-To back up a DS database:
+= Overview =
+
+This page describes the process to back up a single database in a DS instance.
+
+= Backup Procedure =
+
+Make sure the DS instance is stopped while creating a backup: 
+
+----
+$ systemctl stop dirsrv@localhost.service
+----
+
+To back up the database:
 
 ----
 $ db2ldif -V -Z localhost \
