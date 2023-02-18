@@ -4,13 +4,13 @@ This page describes the process to back up an entire DS instance which includes 
 
 = Backup Procedure =
 
-Make sure the server is stopped while creating a backup: 
+Make sure the DS instance is stopped while creating a backup: 
 
 ----
 $ systemctl stop dirsrv@localhost.service
 ----
 
-To back up DS instance: 
+To back up the DS instance: 
 
 ----
 $ tar czvf slapd-localhost.tar.gz -C / \
