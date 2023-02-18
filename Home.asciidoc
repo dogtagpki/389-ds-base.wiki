@@ -5,3 +5,4 @@ This repository contains changes to 389-ds-base to support link:https://github.c
 = Documentation =
 
 * link:Installation-Guide[Installation Guide]
+* link:User-Guide[User Guide]
