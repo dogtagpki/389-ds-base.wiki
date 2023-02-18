@@ -1,2 +1,3 @@
 * link:Backing-Up-DS-Database[Backing Up DS Database]
 * link:Backing-Up-DS-Instance[Backing Up DS Instance]
+* link:Restoring-DS-Instance[Restoring DS Instance]
