@@ -1,0 +1,11 @@
+To restore DS instance:
+
+----
+$ tar xzvf slapd-localhost.tar.gz -C /
+----
+
+Then restart the server:
+
+----
+$ systemctl start dirsrv@localhost.service
+----
