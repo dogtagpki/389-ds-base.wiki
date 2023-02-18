@@ -1,0 +1,10 @@
+To back up DS instance: 
+
+----
+$ tar czvf slapd-localhost.tar.gz -C / \
+    etc/dirsrv/slapd-localhost \
+    etc/dirsrv/ssca \
+    etc/sysconfig/dirsrv-localhost \
+    var/lib/dirsrv/slapd-localhost \
+    var/log/dirsrv/slapd-localhost
+----
