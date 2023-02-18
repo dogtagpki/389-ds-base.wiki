@@ -1,0 +1,35 @@
+= Enabling Autobind =
+
+----
+$ ldapmodify -h server.example.com -p 389 -x -D "cn=Directory Manager" -w Secret.123
+dn: cn=config
+changetype: modify
+replace: nsslapd-ldapiautobind
+nsslapd-ldapiautobind: on
+-
+add: nsslapd-ldapimaptoentries
+nsslapd-ldapimaptoentries: on
+-
+add: nsslapd-ldapiuidnumbertype
+nsslapd-ldapiuidnumbertype: uidNumber
+-
+add: nsslapd-ldapigidnumbertype
+nsslapd-ldapigidnumbertype: gidNumber
+-
+add: nsslapd-ldapientrysearchbase
+nsslapd-ldapientrysearchbase: dc=ca,dc=example,dc=com
+-
+add: nsslapd-ldapimaprootdn
+nsslapd-ldapimaprootdn: cn=Directory Manager
+----
+
+Restart the server:
+
+----
+$ systemctl restart dirsrv@pki-tomcat.service
+----
+
+= See Also =
+
+* link:https://github.com/dogtagpki/pki/issues/2144[Ticket #2144: LDAPI support]
+* link:https://access.redhat.com/documentation/en-US/Red_Hat_Directory_Server/10/html-single/Administration_Guide/index.html#ldapi[Configuring Autobind]
