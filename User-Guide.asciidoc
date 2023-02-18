@@ -1,5 +1,6 @@
 = Authentication =
 
+* link:Authenticating-with-GSSAPI[Authenticating with GSSAPI]
 * link:Enabling-Autobind[Enabling Autobind]
 
 = Backup and Restore =
