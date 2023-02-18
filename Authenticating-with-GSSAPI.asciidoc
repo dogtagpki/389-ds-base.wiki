@@ -1,0 +1,4 @@
+----
+$ kinit -kt /etc/dirsrv/ds.keytab ldap/server.example.com@EXAMPLE.COM
+$ ldapsearch -Y GSSAPI -h server.example.com -s base -b ""
+----
