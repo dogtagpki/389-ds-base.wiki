@@ -1,0 +1,9 @@
+To back up a DS database:
+
+----
+$ db2ldif -V -Z localhost \
+    -n <database> \
+    -a <database>.ldif
+----
+
+NOTE: The output directory must be writable by `dirsrv` user.
