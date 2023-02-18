@@ -1,3 +1,15 @@
+= Overview =
+
+This page describes the process to back up an entire DS instance which includes all databases in it.
+
+= Backup Procedure =
+
+Make sure the server is stopped while creating a backup: 
+
+----
+$ systemctl stop dirsrv@localhost.service
+----
+
 To back up DS instance: 
 
 ----
