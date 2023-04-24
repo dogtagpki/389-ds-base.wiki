@@ -6,6 +6,7 @@
 = DS Backend =
 
 * link:Listing-DS-Backends[Listing DS Backends]
+* link:Creating-DS-Backend[Creating DS Backend]
 
 = Backup and Restore =
 
