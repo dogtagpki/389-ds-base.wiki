@@ -3,10 +3,12 @@
 * link:Authenticating-with-GSSAPI[Authenticating with GSSAPI]
 * link:Enabling-Autobind[Enabling Autobind]
 
-= DS Backend =
+= DS Backends =
 
+* link:Managing-DS-Backends[Managing DS Backends]
 * link:Listing-DS-Backends[Listing DS Backends]
 * link:Creating-DS-Backend[Creating DS Backend]
+* link:Removing-DS-Backend[Removing DS Backend]
 
 = Backup and Restore =
 
