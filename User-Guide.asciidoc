@@ -1,3 +1,7 @@
+= Tools =
+
+* link:https://directory.fedoraproject.org/docs/389ds/design/dsadm-dsconf.html[dsctl, dsconf, and dsidm]
+
 = Authentication =
 
 * link:Authenticating-with-GSSAPI[Authenticating with GSSAPI]
@@ -13,6 +17,7 @@
 = Replication =
 
 * link:Configuring-DS-Replication[Configuring DS Replication]
+* link:https://www.dogtagpki.org/wiki/DS_Replication_Setup[DS Replication Setup]
 
 = Backup and Restore =
 
