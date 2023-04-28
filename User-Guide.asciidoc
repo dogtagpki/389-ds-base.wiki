@@ -4,6 +4,7 @@
 
 = Authentication =
 
+* link:Configuring-Client-Certificate-Authentication[Configuring Client Certificate Authentication]
 * link:Authenticating-with-GSSAPI[Authenticating with GSSAPI]
 * link:Enabling-Autobind[Enabling Autobind]
 
