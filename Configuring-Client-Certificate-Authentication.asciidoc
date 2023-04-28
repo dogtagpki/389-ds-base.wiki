@@ -1,0 +1,58 @@
+= Exporting Client Certificate =
+
+----
+$ certutil -L -d <database> -n <nickname> -r > testuser.crt
+----
+
+= Creating DS User =
+
+----
+$ ldapadd -h $HOSTNAME -x -D "cn=Directory Manager" -w Secret.123 << EOF
+dn: uid=testuser,ou=People,dc=example,dc=com
+objectClass: person
+objectClass: inetOrgPerson
+uid: testuser
+cn: Test User
+EOF
+----
+
+= Mapping Client Certificate to DS User =
+
+Edit /etc/dirsrv/slapd-pki-tomcat/certmap.conf:
+
+----
+# search entire directory for (uid=<UID in subject DN>)
+certmap example     CN=CA Signing Certificate,O=EXAMPLE
+example:DNComps
+example:FilterComps uid
+----
+
+= Enabling Client Certificate Authentication =
+
+----
+$ ldapmodify -h $HOSTNAME -x -D "cn=Directory Manager" -w Secret.123 << EOF
+dn: cn=encryption,cn=config
+changetype: modify
+replace: nsSSLClientAuth
+nsSSLClientAuth: allowed
+EOF
+----
+
+= Verifying Client Certificate Authentication =
+
+Verify with openldap-clients and NSS database:
+
+----
+$ echo internal=Secret.123 > password.txt
+$ LDAPTLS_CACERTDIR=<directory> \
+    LDAPTLS_CERT=<nickname> \
+    LDAPTLS_KEY=password.txt \
+    ldapsearch -H ldaps://$HOSTNAME:636 \
+    -b "dc=example,dc=com" "(objectClass=*)"
+----
+
+= See Also =
+
+* link:https://github.com/dogtagpki/pki/wiki/Configuring-Client-Certificate-Authentication-to-Internal-Database[Configuring Client Certificate Authentication to Internal Database]
+* link:https://github.com/dogtagpki/freeipa/wiki/DS[IPA DS Installation]
+* link:https://access.redhat.com/documentation/en-us/red_hat_directory_server/9.0/html/administration_guide/managing_ssl-using_certificate_based_authentication[Using Client (Certificate-Based) Authentication]
