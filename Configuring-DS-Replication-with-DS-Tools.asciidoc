@@ -14,7 +14,9 @@ $ dsconf \
     replication enable \
     --suffix=dc=example,dc=com \
     --role=supplier \
-    --replica-id=1
+    --replica-id=1 \
+    --bind-dn="cn=Replication Manager,cn=config" \
+    --bind-passwd=Secret.123
 ----
 
 To enable replication on server2:
@@ -41,8 +43,7 @@ $ dsconf \
     -D "cn=Directory Manager" \
     -w Secret.123 \
     ldap://server1.example.com \
-    repl-agmt \
-    create \
+    repl-agmt create \
     --suffix=dc=example,dc=com \
     --host=server2.example.com \
     --port=636 \
@@ -61,8 +62,7 @@ $ dsconf \
     -D "cn=Directory Manager" \
     -w Secret.123 \
     ldap://server1.example.com \
-    repl-agmt \
-    init-status \
+    repl-agmt init-status \
     --suffix=dc=example,dc=com \
     example-agreement-server1-to-server2
 ----
@@ -74,8 +74,7 @@ $ dsconf \
     -D "cn=Directory Manager" \
     -w Secret.123 \
     ldap://server2.example.com \
-    repl-agmt \
-    create \
+    repl-agmt create \
     --suffix=dc=example,dc=com \
     --host=server1.example.com \
     --port=636 \
@@ -83,7 +82,6 @@ $ dsconf \
     --bind-dn="cn=Replication Manager,cn=config" \
     --bind-passwd=Secret.123 \
     --bind-method=SIMPLE \
-    --init \
     example-agreement-server2-to-server1
 ----
 
