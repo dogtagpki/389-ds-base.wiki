@@ -2,6 +2,10 @@
 
 This page describes the process to configure multi-supplier DS replication.
 
+= Prerequisites =
+
+* SSL connection has been link:Enabling-SSL-Connection-in-DS[enabled] on each DS server.
+
 = Configuring Replication =
 
 To configure replication on server1:
