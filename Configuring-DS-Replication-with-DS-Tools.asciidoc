@@ -2,9 +2,9 @@
 
 This page describes the process to configure multi-supplier DS replication.
 
-= Enabling Replication =
+= Configuring Replication =
 
-To enable replication on server1:
+To configure replication on server1:
 
 ----
 $ dsconf \
@@ -19,7 +19,7 @@ $ dsconf \
     --bind-passwd=Secret.123
 ----
 
-To enable replication on server2:
+To configure replication on server2:
 
 ----
 $ dsconf \
