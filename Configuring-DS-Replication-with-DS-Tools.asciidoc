@@ -1,63 +1,92 @@
-= Configuring Consumer =
+= Overview =
+
+This page describes the process to configure multi-supplier DS replication.
+
+= Enabling Replication =
+
+To enable replication on server1:
 
 ----
 $ dsconf \
     -D "cn=Directory Manager" \
-    ldap://consumer.example.com \
-    backend \
-    create \
-    --suffix=dc=ca,dc=pki,dc=example,dc=com \
-    --be-name=ca
-----
-
-----
-$ dsconf \
-    -D "cn=Directory Manager" \
-    ldap://consumer.example.com \
-    replication \
-    enable \
-    --suffix=dc=ca,dc=pki,dc=example,dc=com \
-    --role=consumer \
-    --bind-dn="cn=Replication Manager,cn=config" \
-    --bind-passwd=Secret.123
-----
-
-= Configuring Supplier =
-
-----
-$ dsconf \
-    -D "cn=Directory Manager" \
-    ldap://supplier.example.com \
-    replication \
-    enable \
-    --suffix=dc=ca,dc=pki,dc=example,dc=com \
+    -w Secret.123 \
+    ldap://server1.example.com \
+    replication enable \
+    --suffix=dc=example,dc=com \
     --role=supplier \
     --replica-id=1
 ----
 
+To enable replication on server2:
+
 ----
 $ dsconf \
     -D "cn=Directory Manager" \
-    ldap://supplier.example.com \
+    -w Secret.123 \
+    ldap://server2.example.com \
+    replication enable \
+    --suffix=dc=example,dc=com \
+    --role=supplier \
+    --replica-id=2 \
+    --bind-dn="cn=Replication Manager,cn=config" \
+    --bind-passwd=Secret.123
+----
+
+= Starting Replication =
+
+To start replication from server1 to server2:
+
+----
+$ dsconf \
+    -D "cn=Directory Manager" \
+    -w Secret.123 \
+    ldap://server1.example.com \
     repl-agmt \
     create \
-    --suffix=dc=ca,dc=pki,dc=example,dc=com \
-    --host=consumer.example.com \
+    --suffix=dc=example,dc=com \
+    --host=server2.example.com \
     --port=636 \
     --conn-protocol=LDAPS \
     --bind-dn="cn=Replication Manager,cn=config" \
     --bind-passwd=Secret.123 \
     --bind-method=SIMPLE \
     --init \
-    example-agreement
+    example-agreement-server1-to-server2
 ----
+
+To check the initialization status:
 
 ----
 $ dsconf \
     -D "cn=Directory Manager" \
-    ldap://supplier.example.com \
+    -w Secret.123 \
+    ldap://server1.example.com \
     repl-agmt \
     init-status \
-    --suffix=dc=ca,dc=pki,dc=example,dc=com \
-    example-agreement
+    --suffix=dc=example,dc=com \
+    example-agreement-server1-to-server2
 ----
+
+To start replication from server2 to server1:
+
+----
+$ dsconf \
+    -D "cn=Directory Manager" \
+    -w Secret.123 \
+    ldap://server2.example.com \
+    repl-agmt \
+    create \
+    --suffix=dc=example,dc=com \
+    --host=server1.example.com \
+    --port=636 \
+    --conn-protocol=LDAPS \
+    --bind-dn="cn=Replication Manager,cn=config" \
+    --bind-passwd=Secret.123 \
+    --bind-method=SIMPLE \
+    --init \
+    example-agreement-server2-to-server1
+----
+
+= See Also =
+
+* link:https://access.redhat.com/documentation/en-us/red_hat_directory_server/11/html/administration_guide/multi-supplier_replication[RHDS 11: Multi-Supplier Replication]
