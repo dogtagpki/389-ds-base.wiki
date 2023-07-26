@@ -106,6 +106,13 @@ $ dsconf \
     secondaryds-to-primaryds
 ----
 
+To replicate over SSL, use the following parameters:
+
+----
+    --port=636 \
+    --conn-protocol=LDAPs \
+----
+
 = Initializing Replication Agreement =
 
 To initialize the replication agreement:
