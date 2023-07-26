@@ -147,9 +147,9 @@ nsDS5ReplicaPort: 636
 nsDS5ReplicaTransportInfo: SSL
 ----
 
-= Initializing Replication =
+= Initializing Replication Agreement =
 
-To initialize the replication:
+To initialize the replication agreement:
 
 ----
 $ ldapmodify \
@@ -163,7 +163,7 @@ replace: nsds5beginreplicarefresh
 nsds5beginreplicarefresh: start
 ----
 
-To check the replication status:
+Wait until the initialization is complete:
 
 ----
 $ ldapsearch \
