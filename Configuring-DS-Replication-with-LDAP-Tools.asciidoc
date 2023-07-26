@@ -1,10 +1,20 @@
+= Overview =
+
+This page describes the process to configure bi-directional replication between two DS instances.
+
+= Prerequisites =
+
+* Install primary DS
+* Import data into primary DS
+* Install secondary DS
+
 = Creating Replication Managers =
 
-To create replication manager on the master:
+To create replication manager on primary DS:
 
 ----
 $ ldapadd \
-    -h master.example.com \
+    -H ldap://primaryds.example.com \
     -x \
     -D "cn=Directory Manager" \
     -w Secret.123 << EOF
@@ -13,20 +23,20 @@ objectClass: top
 objectClass: organizationalUnit
 ou: csusers
 
-dn: cn=Replication Manager masterAgreement1-replica.example.com-pki-tomcat,ou=csusers,cn=config
+dn: cn=Replication Manager masterAgreement1-secondaryds.example.com-pki-tomcat,ou=csusers,cn=config
 objectClass: top
 objectClass: person
-cn: Replication Manager masterAgreement1-replica.example.com-pki-tomcat
+cn: Replication Manager masterAgreement1-secondaryds.example.com-pki-tomcat
 sn: manager
-userPassword: <password>
+userPassword: Secret.123
 EOF
 ----
 
-To create replication manager on the replica:
+To create replication manager on secondary DS:
 
 ----
 $ ldapadd \
-    -h replica.example.com \
+    -H ldap://secondaryds.example.com \
     -x \
     -D "cn=Directory Manager" \
     -w Secret.123 << EOF
@@ -35,10 +45,10 @@ objectClass: top
 objectClass: organizationalUnit
 ou: csusers
 
-dn: cn=Replication Manager cloneAgreement1-replica.example.com-pki-tomcat,ou=csusers,cn=config
+dn: cn=Replication Manager cloneAgreement1-secondaryds.example.com-pki-tomcat,ou=csusers,cn=config
 objectClass: top
 objectClass: person
-cn: Replication Manager cloneAgreement1-replica.example.com-pki-tomcat
+cn: Replication Manager cloneAgreement1-secondaryds.example.com-pki-tomcat
 sn: manager
 userPassword: <password>
 EOF
@@ -46,11 +56,11 @@ EOF
 
 = Creating Replica Objects =
 
-To create replica object on the master:
+To create replica object on primary DS:
 
 ----
 $ ldapadd \
-    -h master.example.com \
+    -H ldap://primaryds.example.com \
     -x \
     -D "cn=Directory Manager" \
     -w Secret.123
@@ -61,16 +71,16 @@ objectclass: extensibleobject
 cn: replica
 nsDS5ReplicaRoot: dc=ca,dc=pki,dc=example,dc=com
 nsDS5ReplicaType: 3
-nsDS5ReplicaBindDN: cn=Replication Manager masterAgreement1-replica.example.com-pki-tomcat,ou=csusers,cn=config
-nsDS5ReplicaId: <replica ID>
+nsDS5ReplicaBindDN: cn=Replication Manager masterAgreement1-secondaryds.example.com-pki-tomcat,ou=csusers,cn=config
+nsDS5ReplicaId: 1
 nsds5flags: 1
 ----
 
-To create replica object on the replica:
+To create replica object on secondary DS:
 
 ----
 $ ldapadd \
-    -h replica.example.com \
+    -H ldap://secondaryds.example.com \
     -x \
     -D "cn=Directory Manager" \
     -w Secret.123
@@ -81,55 +91,67 @@ objectclass: extensibleobject
 cn: replica
 nsDS5ReplicaRoot: dc=ca,dc=pki,dc=example,dc=com
 nsDS5ReplicaType: 3
-nsDS5ReplicaBindDN: cn=Replication Manager cloneAgreement1-replica.example.com-pki-tomcat,ou=csusers,cn=config
-nsDS5ReplicaId: <replica ID>
+nsDS5ReplicaBindDN: cn=Replication Manager cloneAgreement1-secondaryds.example.com-pki-tomcat,ou=csusers,cn=config
+nsDS5ReplicaId: 2
 nsds5flags: 1
 ----
 
 = Creating Replication Agreements =
 
-To create replication agreement on the master:
+To create replication agreement on primary DS:
 
 ----
 $ ldapadd \
-    -h master.example.com \
+    -H ldap://primaryds.example.com \
     -x \
     -D "cn=Directory Manager" \
     -w Secret.123
-dn: cn=masterAgreement1-replica.example.com-pki-tomcat,cn=replica,cn=\"dc=ca,dc=pki,dc=example,dc=com\",cn=mapping tree,cn=config
+dn: cn=masterAgreement1-secondaryds.example.com-pki-tomcat,cn=replica,cn=\"dc=ca,dc=pki,dc=example,dc=com\",cn=mapping tree,cn=config
 objectClass: top
 objectClass: nsds5replicationagreement
-cn: masterAgreement1-replica.example.com-pki-tomcat
+cn: masterAgreement1-secondaryds.example.com-pki-tomcat
 nsDS5ReplicaRoot: dc=ca,dc=pki,dc=example,dc=com
-nsDS5ReplicaHost: replica.example.com
+nsDS5ReplicaHost: secondaryds.example.com
 nsDS5ReplicaPort: 389
-nsDS5ReplicaBindDN: cn=Replication Manager cloneAgreement1-replica.example.com-pki-tomcat,ou=csusers,cn=config
+nsDS5ReplicaBindDN: cn=Replication Manager cloneAgreement1-secondaryds.example.com-pki-tomcat,ou=csusers,cn=config
 nsDS5ReplicaBindMethod: Simple
-nsds5replicacredentials: <password>
-nsDS5ReplicaTransportInfo: <SSL|TLS>
-description: masterAgreement1-replica.example.com-pki-tomcat
+nsds5replicacredentials: Secret.123
+description: masterAgreement1-secondaryds.example.com-pki-tomcat
 ----
 
-To create replication agreement on the replica:
+If SSL is required, include the following attributes:
+
+----
+nsDS5ReplicaPort: 636
+nsDS5ReplicaTransportInfo: SSL
+----
+
+To create replication agreement on secondary DS:
 
 ----
 $ ldapadd \
-    -h replica.example.com \
+    -H ldap://secondaryds.example.com \
     -x \
     -D "cn=Directory Manager" \
     -w Secret.123
-dn: cn=cloneAgreement1-replica.example.com-pki-tomcat,cn=replica,cn=\"dc=ca,dc=pki,dc=example,dc=com\",cn=mapping tree,cn=config
+dn: cn=cloneAgreement1-secondaryds.example.com-pki-tomcat,cn=replica,cn=\"dc=ca,dc=pki,dc=example,dc=com\",cn=mapping tree,cn=config
 objectClass: top
 objectClass: nsds5replicationagreement
-cn: cloneAgreement1-replica.example.com-pki-tomcat
+cn: cloneAgreement1-secondaryds.example.com-pki-tomcat
 nsDS5ReplicaRoot: dc=ca,dc=pki,dc=example,dc=com
-nsDS5ReplicaHost: master.example.com
+nsDS5ReplicaHost: primaryds.example.com
 nsDS5ReplicaPort: 389
-nsDS5ReplicaBindDN: cn=Replication Manager cloneAgreement1-replica.example.com-pki-tomcat,ou=csusers,cn=config
+nsDS5ReplicaBindDN: cn=Replication Manager cloneAgreement1-secondaryds.example.com-pki-tomcat,ou=csusers,cn=config
 nsDS5ReplicaBindMethod: Simple
-nsds5replicacredentials: <password>
-nsDS5ReplicaTransportInfo: <SSL|TLS>
-description: cloneAgreement1-replica.example.com-pki-tomcat
+nsds5replicacredentials: Secret.123
+description: cloneAgreement1-secondaryds.example.com-pki-tomcat
+----
+
+If SSL is required, include the following attributes:
+
+----
+nsDS5ReplicaPort: 636
+nsDS5ReplicaTransportInfo: SSL
 ----
 
 = Initializing Replication =
@@ -138,11 +160,11 @@ To initialize the replication:
 
 ----
 $ ldapmodify \
-    -h master.example.com \
+    -H ldap://primaryds.example.com \
     -x \
     -D "cn=Directory Manager" \
     -w Secret.123
-dn: cn=masterAgreement1-replica.example.com-pki-tomcat,cn=replica,cn=\"dc=ca,dc=pki,dc=example,dc=com\",cn=mapping tree,cn=config
+dn: cn=masterAgreement1-secondaryds.example.com-pki-tomcat,cn=replica,cn=\"dc=ca,dc=pki,dc=example,dc=com\",cn=mapping tree,cn=config
 changetype: modify
 replace: nsds5beginreplicarefresh
 nsds5beginreplicarefresh: start
@@ -152,12 +174,12 @@ To check the replication status:
 
 ----
 $ ldapsearch \
-    -h master.example.com \
-    -b "cn=masterAgreement1-replica.example.com-pki-tomcat,cn=replica,cn="dc=ca,dc=pki,dc=example,dc=com",cn=mapping tree,cn=config" \
+    -H ldap://primaryds.example.com \
+    -b "cn=masterAgreement1-secondaryds.example.com-pki-tomcat,cn=replica,cn="dc=ca,dc=pki,dc=example,dc=com",cn=mapping tree,cn=config" \
     -s base \
     "(objectclass=*)" \
     nsds5beginreplicarefresh
-dn: cn=masterAgreement1-replica.example.com-pki-tomcat,cn=replica,cn="dc=ca,dc=pki,dc=example,dc=com",cn=mapping tree,cn=config
+dn: cn=masterAgreement1-secondaryds.example.com-pki-tomcat,cn=replica,cn="dc=ca,dc=pki,dc=example,dc=com",cn=mapping tree,cn=config
 nsds5beginreplicarefresh:
 nsds5replicalastinitstatus:
 ----
