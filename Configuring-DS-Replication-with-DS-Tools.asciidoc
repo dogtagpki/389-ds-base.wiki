@@ -2,15 +2,15 @@
 
 This page describes the process to configure multi-supplier DS replication.
 
-= Configuring Replication =
+= Enabling Replication =
 
-To configure replication on server1:
+To enable replication on primary DS:
 
 ----
 $ dsconf \
     -D "cn=Directory Manager" \
     -w Secret.123 \
-    ldap://server1.example.com \
+    ldap://primaryds.example.com \
     replication enable \
     --suffix=dc=example,dc=com \
     --role=supplier \
@@ -19,13 +19,13 @@ $ dsconf \
     --bind-passwd=Secret.123
 ----
 
-To configure replication on server2:
+To enable replication on secondary DS:
 
 ----
 $ dsconf \
     -D "cn=Directory Manager" \
     -w Secret.123 \
-    ldap://server2.example.com \
+    ldap://secondaryds.example.com \
     replication enable \
     --suffix=dc=example,dc=com \
     --role=supplier \
@@ -36,66 +36,54 @@ $ dsconf \
 
 = Starting Replication =
 
-To start replication from server1 to server2:
+To start replication from primary to secondary DS:
 
 ----
 $ dsconf \
     -D "cn=Directory Manager" \
     -w Secret.123 \
-    ldap://server1.example.com \
+    ldap://primaryds.example.com \
     repl-agmt create \
     --suffix=dc=example,dc=com \
-    --host=server2.example.com \
+    --host=secondaryds.example.com \
     --port=389 \
     --conn-protocol=LDAP \
     --bind-dn="cn=Replication Manager,cn=config" \
     --bind-passwd=Secret.123 \
     --bind-method=SIMPLE \
     --init \
-    example-agreement-server1-to-server2
+    example-agreement-primaryds-to-secondaryds
 ----
 
-To check the initialization status:
+Wait until the initialization is complete:
 
 ----
 $ dsconf \
     -D "cn=Directory Manager" \
     -w Secret.123 \
-    ldap://server1.example.com \
+    ldap://primaryds.example.com \
     repl-agmt init-status \
     --suffix=dc=example,dc=com \
-    example-agreement-server1-to-server2
+    example-agreement-primaryds-to-secondaryds
+Agreement successfully initialized.
 ----
 
-To start replication from server2 to server1:
+To start replication from secondary to primary DS:
 
 ----
 $ dsconf \
     -D "cn=Directory Manager" \
     -w Secret.123 \
-    ldap://server2.example.com \
+    ldap://secondaryds.example.com \
     repl-agmt create \
     --suffix=dc=example,dc=com \
-    --host=server1.example.com \
+    --host=primaryds.example.com \
     --port=389 \
     --conn-protocol=LDAP \
     --bind-dn="cn=Replication Manager,cn=config" \
     --bind-passwd=Secret.123 \
     --bind-method=SIMPLE \
-    example-agreement-server2-to-server1
-----
-
-= Replication over SSL =
-
-To replicate over SSL, link:Enabling-SSL-Connection-in-DS[enable] SSL connection on each DS server, then use the LDAPS protocol and port:
-
-----
-$ dsconf \
-    ...
-    repl-agmt create \
-    ...
-    --port=636 \
-    --conn-protocol=LDAPS \
+    example-agreement-secondaryds-to-primaryds
 ----
 
 = See Also =
