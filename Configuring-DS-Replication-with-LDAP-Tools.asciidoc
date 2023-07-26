@@ -119,13 +119,6 @@ nsds5replicacredentials: Secret.123
 description: masterAgreement1-secondaryds.example.com-pki-tomcat
 ----
 
-If SSL is required, include the following attributes:
-
-----
-nsDS5ReplicaPort: 636
-nsDS5ReplicaTransportInfo: SSL
-----
-
 To create replication agreement on secondary DS:
 
 ----
@@ -147,7 +140,7 @@ nsds5replicacredentials: Secret.123
 description: cloneAgreement1-secondaryds.example.com-pki-tomcat
 ----
 
-If SSL is required, include the following attributes:
+To replicate over SSL, use the following attributes:
 
 ----
 nsDS5ReplicaPort: 636
