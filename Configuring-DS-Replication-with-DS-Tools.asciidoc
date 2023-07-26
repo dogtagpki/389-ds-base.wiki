@@ -4,9 +4,9 @@ This page describes the process to configure bi-directional replication between 
 
 = Prerequisites =
 
-* Install primary DS
-* Import data into primary DS
-* Install secondary DS
+* Install a primary DS
+* Import data into the primary DS
+* Install a secondary DS
 
 = Preparing Backend =
 
@@ -34,7 +34,7 @@ $ dsconf \
 
 = Enabling Replication =
 
-To enable replication on primary DS:
+To enable replication on the primary DS:
 
 ----
 $ dsconf \
@@ -49,7 +49,7 @@ $ dsconf \
     --bind-passwd=Secret.123
 ----
 
-To enable replication on secondary DS:
+To enable replication on the secondary DS:
 
 ----
 $ dsconf \
@@ -66,7 +66,7 @@ $ dsconf \
 
 = Creating Replication Agreements =
 
-To create replication agreement on primary DS:
+To create replication agreement on the primary DS:
 
 ----
 $ dsconf \
@@ -84,7 +84,7 @@ $ dsconf \
     primaryds-to-secondaryds
 ----
 
-To create replication agreement on secondary DS:
+To create replication agreement on the secondary DS:
 
 ----
 $ dsconf \
@@ -99,7 +99,7 @@ $ dsconf \
     --bind-dn="cn=Replication Manager,cn=config" \
     --bind-passwd=Secret.123 \
     --bind-method=SIMPLE \
-    example-agreement-secondaryds-to-primaryds
+    secondaryds-to-primaryds
 ----
 
 = Initializing Replication =
@@ -125,7 +125,7 @@ $ dsconf \
     ldap://primaryds.example.com \
     repl-agmt init-status \
     --suffix=dc=ca,dc=pki,dc=example,dc=com \
-    example-agreement-primaryds-to-secondaryds
+    primaryds-to-secondaryds
 Agreement successfully initialized.
 ----
 
