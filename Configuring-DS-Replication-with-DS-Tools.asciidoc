@@ -8,6 +8,30 @@ This page describes the process to configure bi-directional replication between 
 * Import data into primary DS
 * Install secondary DS
 
+= Preparing Backend =
+
+To check the current DS backends in the primary DS:
+
+----
+$ dsconf \
+    -D "cn=Directory Manager" \
+    -w Secret.123 \
+    ldap://primaryds.example.com \
+    backend suffix list
+----
+
+To create a new DS backend in the secondary DS:
+
+----
+$ dsconf \
+    -D "cn=Directory Manager" \
+    -w Secret.123 \
+    ldap://secondaryds.example.com \
+    backend create \
+    --suffix=dc=ca,dc=pki,dc=example,dc=com \
+    --be-name=ca
+----
+
 = Enabling Replication =
 
 To enable replication on primary DS:
