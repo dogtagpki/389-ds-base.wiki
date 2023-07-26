@@ -42,7 +42,7 @@ $ dsconf \
     -w Secret.123 \
     ldap://primaryds.example.com \
     replication enable \
-    --suffix=dc=example,dc=com \
+    --suffix=dc=ca,dc=pki,dc=example,dc=com \
     --role=supplier \
     --replica-id=1 \
     --bind-dn="cn=Replication Manager,cn=config" \
@@ -57,7 +57,7 @@ $ dsconf \
     -w Secret.123 \
     ldap://secondaryds.example.com \
     replication enable \
-    --suffix=dc=example,dc=com \
+    --suffix=dc=ca,dc=pki,dc=example,dc=com \
     --role=supplier \
     --replica-id=2 \
     --bind-dn="cn=Replication Manager,cn=config" \
@@ -74,7 +74,7 @@ $ dsconf \
     -w Secret.123 \
     ldap://primaryds.example.com \
     repl-agmt create \
-    --suffix=dc=example,dc=com \
+    --suffix=dc=ca,dc=pki,dc=example,dc=com \
     --host=secondaryds.example.com \
     --port=389 \
     --conn-protocol=LDAP \
@@ -92,7 +92,7 @@ $ dsconf \
     -w Secret.123 \
     ldap://secondaryds.example.com \
     repl-agmt create \
-    --suffix=dc=example,dc=com \
+    --suffix=dc=ca,dc=pki,dc=example,dc=com \
     --host=primaryds.example.com \
     --port=389 \
     --conn-protocol=LDAP \
@@ -112,7 +112,7 @@ $ dsconf \
     -w Secret.123 \
     ldap://primaryds.example.com \
     repl-agmt init \
-    --suffix=dc=example,dc=com \
+    --suffix=dc=ca,dc=pki,dc=example,dc=com \
     primaryds-to-secondaryds
 ----
 
@@ -124,7 +124,7 @@ $ dsconf \
     -w Secret.123 \
     ldap://primaryds.example.com \
     repl-agmt init-status \
-    --suffix=dc=example,dc=com \
+    --suffix=dc=ca,dc=pki,dc=example,dc=com \
     example-agreement-primaryds-to-secondaryds
 Agreement successfully initialized.
 ----
