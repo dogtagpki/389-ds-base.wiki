@@ -1,0 +1,54 @@
+== Plain LDAP Connection ==
+
+Plain LDAP connection is enabled by default in DS.
+
+== LDAPS Connection ==
+
+To enable LDAPS in DS, see [https://www.dogtagpki.org/wiki/DS_SSL DS SSL].
+
+To export DS signing certificate:
+
+<pre>
+$ certutil -L -d /etc/dirsrv/slapd-pki-tomcat -n "DS Signing Certificate" -a > ds_signing.pem
+</pre>
+
+To verify SSL connection:
+
+<pre>
+$ dnf install mozldap-tools
+$ /usr/lib64/mozldap/ldapsearch -Z -h `hostname` -p 636 -D 'cn=Directory Manager' -w Secret.123 \
+ -P /etc/dirsrv/slapd-pki-tomcat -b "dc=example,dc=com" "objectclass=*"
+</pre>
+
+See also [https://access.redhat.com/documentation/en-us/red_hat_directory_server/10/html/administration_guide/secureconnections RHCS Administration Guide: Configuring Secure Connections].
+
+== LDAPI Connection ==
+
+To enable LDAPI in DS:
+
+<pre>
+$ ldapmodify -h `hostname` -p 389 -D "cn=Directory Manager" -w Secret.123 -x
+dn: cn=config
+changetype: modify
+replace: nsslapd-ldapilisten
+nsslapd-ldapilisten: on
+</pre>
+
+Then restart the DS:
+
+<pre>
+$ systemctl restart dirsrv@pki-tomcat.service
+</pre>
+
+The LDAPI is accessible via /var/run/slapd-pki-tomcat.socket.
+
+<pre>
+$ ldapsearch -H ldapi://%2fvar%2frun%2fslapd-pki-tomcat.socket -x -D "cn=Directory Manager" -w Secret.123 -b "dc=example,dc=com"
+</pre>
+
+See also [https://access.redhat.com/documentation/en-US/Red_Hat_Directory_Server/10/html-single/Administration_Guide/index.html#ldapi-enabling RHCS Administration Guide: Enabling LDAPI].
+
+= See Also =
+
+* [https://www.dogtagpki.org/wiki/DS_SSL DS SSL]
+* [https://github.com/dogtagpki/pki/wiki/Configuring-Connection-to-Internal-Database PKI LDAP Connection]
