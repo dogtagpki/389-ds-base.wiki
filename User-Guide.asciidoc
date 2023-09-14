@@ -5,6 +5,7 @@
 = Connection =
 
 * link:Configuring-Connections[Configuring Connections]
+* link:Configuring-SSL-Connection[Configuring SSL Connection]
 
 = Authentication =
 
