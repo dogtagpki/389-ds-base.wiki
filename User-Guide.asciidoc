@@ -2,6 +2,10 @@
 
 * link:https://directory.fedoraproject.org/docs/389ds/design/dsadm-dsconf.html[dsctl, dsconf, and dsidm]
 
+= Connection =
+
+* link:Configuring-Connections[Configuring Connections]
+
 = Authentication =
 
 * link:Configuring-Client-Certificate-Authentication[Configuring Client Certificate Authentication]
