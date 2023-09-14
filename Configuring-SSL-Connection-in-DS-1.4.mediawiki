@@ -1,0 +1,130 @@
+= Overview =
+
+In DS 1.4 or later the SSL is enabled by default with self-signed CA and server certificates in /etc/dirsrv/slapd-&lt;instance&gt;.
+
+= Displaying SSL Configuration =
+
+To display the SSL configuration:
+
+<pre>
+$ ldapsearch -H ldap://$HOSTNAME:389 -x -D "cn=Directory Manager" -w Secret.123 -b "cn=encryption,cn=config"
+dn: cn=encryption,cn=config
+objectClass: top
+objectClass: nsEncryptionConfig
+cn: encryption
+nsSSLSessionTimeout: 0
+nsSSLClientAuth: allowed
+CACertExtractFile: /etc/dirsrv/slapd-localhost/Self-Signed-CA.pem
+nsSSLSupportedCiphers: TLS_AES_128_GCM_SHA256::AES-GCM::AEAD::128
+nsSSLSupportedCiphers: ...
+nssslenabledciphers: TLS_AES_128_GCM_SHA256::AES-GCM::AEAD::128
+nssslenabledciphers: ...
+nsSSL2: off
+nsSSL3: off
+nsTLS1: on
+sslVersionMin: TLS1.2
+sslVersionMax: TLS1.3
+
+dn: cn=RSA,cn=encryption,cn=config
+objectClass: top
+objectClass: nsEncryptionModule
+cn: RSA
+nsSSLPersonalitySSL: Server-Cert
+nsSSLActivation: on
+nsSSLToken: internal (software)
+</pre>
+
+= Listing DS Certificates =
+
+To list DS certificates:
+
+<pre>
+$ certutil -L -d /etc/dirsrv/slapd-localhost
+
+Certificate Nickname                                         Trust Attributes
+                                                             SSL,S/MIME,JAR/XPI
+
+Self-Signed-CA                                               CT,, 
+Server-Cert                                                  u,u,u
+</pre>
+
+To list DS certificate key:
+
+<pre>
+$ certutil -K -d /etc/dirsrv/slapd-localhost -f /etc/dirsrv/slapd-localhost/pwdfile.txt
+certutil: Checking token "NSS Certificate DB" in slot "NSS User Private Key and Certificate Services"
+< 0> rsa      299bdc37b695519cb5f40f61d1e7283f8b161900   NSS Certificate DB:Server-Cert
+</pre>
+
+= Displaying DS Certificates =
+
+To display DS signing certificate:
+
+<pre>
+$ certutil -L -d /etc/dirsrv/slapd-localhost -n "Self-Signed-CA"
+</pre>
+
+To display DS server certificate:
+
+<pre>
+$ certutil -L -d /etc/dirsrv/slapd-localhost -n "Server-Cert"
+</pre>
+
+= Enabling SSL Connection =
+
+See [https://github.com/dogtagpki/pki/wiki/Enabling-SSL-Connection-in-DS Enabling SSL Connection in DS].
+
+= Exporting DS Certificates =
+
+See [https://github.com/dogtagpki/pki/wiki/Exporting-DS-Certificates Exporting DS Certificates].
+
+= Importing DS Certificates =
+
+To import DS certificates and key from a PKCS #12 file:
+
+<pre>
+$ pki -d /etc/dirsrv/slapd-localhost -C /etc/dirsrv/slapd-localhost/pwdfile.txt \
+    pkcs12-import --pkcs12-file tmp/sslserver.p12 --pkcs12-password Secret.123
+</pre>
+
+= Deleting DS Certificates =
+
+To delete DS server certificate and its key:
+
+<pre>
+$ certutil -F -d /etc/dirsrv/slapd-localhost -f /etc/dirsrv/slapd-localhost/pwdfile.txt -n Server-Cert
+</pre>
+
+To deleete DS signing certificate:
+
+<pre>
+$ certutil -D -d /etc/dirsrv/slapd-localhost -n "Self-Signed-CA"
+</pre>
+
+= Accessing DS via SSL Connection =
+
+To verify the SSL connection:
+
+<pre>
+$ sslscan $HOSTNAME:636
+</pre>
+
+To access DS via SSL connection without trusted DS signing certificate:
+
+<pre>
+$ LDAPTLS_REQCERT=never \
+    ldapsearch -H ldaps://$HOSTNAME:636 -x -D "cn=Directory Manager" -w Secret.123 -s base -b "" \* +
+</pre>
+
+To access DS via SSL connection with trusted DS signing certificate:
+
+<pre>
+$ LDAPTLS_CACERT=/etc/dirsrv/slapd-localhost/Self-Signed-CA.pem \
+    ldapsearch -H ldaps://$HOSTNAME:636 -x -D "cn=Directory Manager" -w Secret.123 -s base -b "" \* +
+</pre>
+
+= See Also =
+
+* [https://www.port389.org/docs/389ds/howto/howto-ssl.html Configuring TLS/SSL Enabled 389 Directory Server]
+* [https://www.port389.org/docs/389ds/design/allow-usage-of-openldap-lib-w-openssl.html Design for “Allow usage of OpenLDAP libraries that do not use NSS for crypto”]
+* [https://www.openldap.org/doc/admin21/tls.html OpenLDAP 2.1 Administrator's Guide: Using TLS]
