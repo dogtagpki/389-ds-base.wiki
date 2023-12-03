@@ -1,0 +1,27 @@
+= Overview =
+
+This page describes the process to configure bi-directional replication between two DS instances using PKI tools.
+
+= Prerequisites =
+
+* Install primary DS
+* Import data into primary DS
+* Install secondary DS
+
+= Preparing DS Backend =
+
+= Enabling Replication =
+
+= Creating Replication Agreements =
+
+= Initializing Replication Agreement =
+
+----
+$ pki-server ca-db-repl-agmt-init \
+    --url ldap://primaryds.example.com:3389 \
+    --bind-dn "cn=Directory Manager" \
+    --bind-password Secret.123 \
+    --base-dn dc=ca,dc=pki,dc=example,dc=com \
+    -v \
+    primaryds-to-secondaryds
+----
