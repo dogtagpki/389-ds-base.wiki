@@ -2,6 +2,7 @@
 
 * link:Configuring-DS-Replication-with-DS-Tools[Configuring DS Replication with DS Tools]
 * link:Configuring-DS-Replication-with-LDAP-Tools[Configuring DS Replication with LDAP Tools]
+* link:Configuring-DS-Replication-with-PKI-Tools[Configuring DS Replication with PKI Tools]
 
 = See Also =
 
