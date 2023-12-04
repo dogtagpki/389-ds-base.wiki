@@ -1,4 +1,4 @@
-= Overview =
+= Overview (Not Yet Implemented) =
 
 This page describes the process to configure bi-directional replication between two DS instances using PKI tools.
 
@@ -14,14 +14,37 @@ This page describes the process to configure bi-directional replication between 
 
 = Creating Replication Agreements =
 
+To create replication agreement on the primary DS:
+
+----
+$ pki-server ca-db-repl-agmt-add \
+    --url ldap://secondaryds.example.com:3389 \
+    --bind-dn="cn=Replication Manager,cn=config" \
+    --bind-password=Secret.123 \
+    --suffix=dc=ca,dc=pki,dc=example,dc=com \
+    primaryds-to-secondaryds
+----
+
+To create replication agreement on the secondary DS:
+
+----
+$ pki-server ca-db-repl-agmt-add \
+    --url ldap://primaryds.example.com:3389 \
+    --bind-dn="cn=Replication Manager,cn=config" \
+    --bind-password=Secret.123 \
+    --suffix=dc=ca,dc=pki,dc=example,dc=com \
+    secondaryds-to-primaryds
+----
+
 = Initializing Replication Agreement =
+
+To initialize the replication agreement on the primary DS:
 
 ----
 $ pki-server ca-db-repl-agmt-init \
     --url ldap://primaryds.example.com:3389 \
     --bind-dn "cn=Directory Manager" \
     --bind-password Secret.123 \
-    --base-dn dc=ca,dc=pki,dc=example,dc=com \
-    -v \
+    --suffix dc=ca,dc=pki,dc=example,dc=com \
     primaryds-to-secondaryds
 ----
