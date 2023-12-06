@@ -48,3 +48,5 @@ $ pki-server ca-db-repl-agmt-init \
     --suffix dc=ca,dc=pki,dc=example,dc=com \
     primaryds-to-secondaryds
 ----
+
+*Available:* Since PKI 11.5
