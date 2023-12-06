@@ -1,4 +1,4 @@
-= Overview (Not Yet Implemented) =
+= Overview =
 
 This page describes the process to configure bi-directional replication between two DS instances using PKI tools.
 
@@ -10,9 +10,9 @@ This page describes the process to configure bi-directional replication between 
 
 = Preparing DS Backend =
 
-= Enabling Replication =
+= Enabling Replication (Not Yet Implemented) =
 
-= Creating Replication Agreements =
+= Creating Replication Agreements (Not Yet Implemented) =
 
 To create replication agreement on the primary DS:
 
