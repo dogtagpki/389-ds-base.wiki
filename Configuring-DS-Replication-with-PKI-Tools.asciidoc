@@ -8,7 +8,7 @@ This page describes the process to configure bi-directional replication between 
 * Import data into primary DS
 * Install secondary DS
 
-= Preparing DS Backend =
+= Preparing DS Backend (Not Yet Implemented) =
 
 = Enabling Replication (Not Yet Implemented) =
 
