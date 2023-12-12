@@ -39,7 +39,7 @@ $ pki-server ca-db-repl-agmt-add \
     --bind-password Secret.123 \
     --replica-url ldap://secondaryds.example.com:3389 \
     --replica-bind-dn="cn=Replication Manager,cn=config" \
-    --replica-bind-passwd=Secret.123 \
+    --replica-bind-password=Secret.123 \
     --suffix dc=ca,dc=pki,dc=example,dc=com \
     primaryds-to-secondaryds
 ----
@@ -53,7 +53,7 @@ $ pki-server ca-db-repl-agmt-add \
     --bind-password Secret.123 \
     --replica-url ldap://primaryds.example.com:3389 \
     --replica-bind-dn="cn=Replication Manager,cn=config" \
-    --replica-bind-passwd=Secret.123 \
+    --replica-bind-password=Secret.123 \
     --suffix dc=ca,dc=pki,dc=example,dc=com \
     secondaryds-to-primaryds
 ----
