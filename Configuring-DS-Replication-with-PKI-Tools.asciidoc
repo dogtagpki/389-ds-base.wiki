@@ -19,7 +19,10 @@ $ pki-server ca-db-repl-enable \
     --url ldap://primaryds.example.com:3389 \
     --bind-dn "cn=Directory Manager" \
     --bind-password Secret.123 \
-    --replica-id=1
+    --replica-bind-dn "cn=Replication Manager,cn=config" \
+    --replica-bind-password Secret.123 \
+    --replica-id=1 \
+    --suffix dc=ca,dc=pki,dc=example,dc=com
 ----
 
 To enable replication on the secondary DS:
@@ -29,7 +32,10 @@ $ pki-server ca-db-repl-enable \
     --url ldap://secondaryds.example.com:3389 \
     --bind-dn "cn=Directory Manager" \
     --bind-password Secret.123 \
-    --replica-id=2
+    --replica-bind-dn "cn=Replication Manager,cn=config" \
+    --replica-bind-password Secret.123 \
+    --replica-id=2 \
+    --suffix dc=ca,dc=pki,dc=example,dc=com
 ----
 
 = Creating Replication Agreements =
