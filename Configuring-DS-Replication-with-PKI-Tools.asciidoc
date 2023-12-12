@@ -58,6 +58,8 @@ $ pki-server ca-db-repl-agmt-add \
     secondaryds-to-primaryds
 ----
 
+*Available:* Since PKI 11.5
+
 = Initializing Replication Agreement =
 
 To initialize the replication agreement on the primary DS:
