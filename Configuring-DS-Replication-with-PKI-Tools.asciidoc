@@ -16,7 +16,9 @@ To enable replication on the primary DS:
 
 ----
 $ pki-server ca-db-repl-enable \
-    ... \
+    --url ldap://primaryds.example.com:3389 \
+    --bind-dn "cn=Directory Manager" \
+    --bind-password Secret.123 \
     --replica-id=1
 ----
 
@@ -24,7 +26,9 @@ To enable replication on the secondary DS:
 
 ----
 $ pki-server ca-db-repl-enable \
-    ... \
+    --url ldap://secondaryds.example.com:3389 \
+    --bind-dn "cn=Directory Manager" \
+    --bind-password Secret.123 \
     --replica-id=2
 ----
 
