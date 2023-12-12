@@ -28,13 +28,19 @@ $ pki-server ca-db-repl-enable \
     --replica-id=2
 ----
 
-= Creating Replication Agreements (Not Yet Implemented) =
+= Creating Replication Agreements =
 
 To create replication agreement on the primary DS:
 
 ----
 $ pki-server ca-db-repl-agmt-add \
-    ... \
+    --url ldap://primaryds.example.com:3389 \
+    --bind-dn "cn=Directory Manager" \
+    --bind-password Secret.123 \
+    --replica-url ldap://secondaryds.example.com:3389 \
+    --replica-bind-dn="cn=Replication Manager,cn=config" \
+    --replica-bind-passwd=Secret.123 \
+    --suffix dc=ca,dc=pki,dc=example,dc=com \
     primaryds-to-secondaryds
 ----
 
@@ -42,7 +48,13 @@ To create replication agreement on the secondary DS:
 
 ----
 $ pki-server ca-db-repl-agmt-add \
-    ... \
+    --url ldap://secondaryds.example.com:3389 \
+    --bind-dn "cn=Directory Manager" \
+    --bind-password Secret.123 \
+    --replica-url ldap://primaryds.example.com:3389 \
+    --replica-bind-dn="cn=Replication Manager,cn=config" \
+    --replica-bind-passwd=Secret.123 \
+    --suffix dc=ca,dc=pki,dc=example,dc=com \
     secondaryds-to-primaryds
 ----
 
