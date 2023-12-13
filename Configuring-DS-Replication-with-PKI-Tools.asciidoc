@@ -10,7 +10,7 @@ This page describes the process to configure bi-directional replication between 
 
 = Preparing DS Backend (Not Yet Implemented) =
 
-= Enabling Replication (Not Yet Implemented) =
+= Enabling Replication =
 
 To enable replication on the primary DS:
 
@@ -37,6 +37,8 @@ $ pki-server ca-db-repl-enable \
     --replica-id=2 \
     --suffix dc=ca,dc=pki,dc=example,dc=com
 ----
+
+*Availability:* Since PKI 11.5
 
 = Creating Replication Agreements =
 
@@ -68,7 +70,7 @@ $ pki-server ca-db-repl-agmt-add \
     secondaryds-to-primaryds
 ----
 
-*Available:* Since PKI 11.5
+*Availability:* Since PKI 11.5
 
 = Initializing Replication Agreement =
 
@@ -83,4 +85,4 @@ $ pki-server ca-db-repl-agmt-init \
     primaryds-to-secondaryds
 ----
 
-*Available:* Since PKI 11.5
+*Availability:* Since PKI 11.5
