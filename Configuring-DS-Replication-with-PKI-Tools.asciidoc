@@ -10,6 +10,33 @@ This page describes the process to configure bi-directional replication between 
 
 = Preparing DS Backend =
 
+To store DS password:
+
+----
+$ pki-server create
+$ pki-server password-add \
+    --password Secret.123 \
+    internaldb
+----
+
+To configure DS connection params:
+
+----
+$ pki-server ca-create
+$ pki-server ca-db-config-mod \
+    --hostname secondaryds.example.com \
+    --port 3389 \
+    --secure false \
+    --auth BasicAuth \
+    --bindDN "cn=Directory Manager" \
+    --bindPWPrompt internaldb \
+    --database ca \
+    --baseDN dc=ca,dc=pki,dc=example,dc=com \
+    --multiSuffix false \
+    --maxConns 15 \
+    --minConns 3
+----
+
 To create a new DS backend in the secondary DS:
 
 ----
