@@ -10,9 +10,13 @@ This page describes the process to configure bi-directional replication between 
 
 = Preparing DS Backend =
 
+To create a new DS backend in the secondary DS:
+
 ----
 $ pki-server ca-db-create
 ----
+
+*Availability:* Since PKI 11.5
 
 = Enabling Replication =
 
