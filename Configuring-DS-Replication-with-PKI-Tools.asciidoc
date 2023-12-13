@@ -7,12 +7,12 @@ This page describes the process to configure bi-directional replication between 
 = Prerequisites =
 
 * Install primary DS
-* Import data into primary DS
+* Import data into primary DS (by installing a primary PKI subsystem)
 * Install secondary DS
 
 = Preparing DS Backend =
 
-To create a PKI subsystem:
+To create a secondary PKI subsystem:
 
 ----
 $ pki-server create
@@ -20,7 +20,7 @@ $ pki-server nss-create --no-password
 $ pki-server ca-create
 ----
 
-To configure DS connection params:
+To configure DS connection params for the secondary PKI subsystem:
 
 ----
 $ pki-server password-add --password Secret.123 internaldb
