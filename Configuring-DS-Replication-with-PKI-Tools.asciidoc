@@ -2,6 +2,8 @@
 
 This page describes the process to configure bi-directional replication between two DS instances using PKI tools.
 
+*Availability:* Since PKI 11.5
+
 = Prerequisites =
 
 * Install primary DS
@@ -10,19 +12,19 @@ This page describes the process to configure bi-directional replication between 
 
 = Preparing DS Backend =
 
-To store DS password:
+To create a PKI subsystem:
 
 ----
 $ pki-server create
-$ pki-server password-add \
-    --password Secret.123 \
-    internaldb
+$ pki-server nss-create --password Secret.123
+$ pki-server jss-enable
+$ pki-server ca-create
 ----
 
 To configure DS connection params:
 
 ----
-$ pki-server ca-create
+$ pki-server password-add --password Secret.123 internaldb
 $ pki-server ca-db-config-mod \
     --hostname secondaryds.example.com \
     --port 3389 \
@@ -42,8 +44,6 @@ To create a new DS backend in the secondary DS:
 ----
 $ pki-server ca-db-create
 ----
-
-*Availability:* Since PKI 11.5
 
 = Enabling Replication =
 
@@ -72,8 +72,6 @@ $ pki-server ca-db-repl-enable \
     --replica-id=2 \
     --suffix dc=ca,dc=pki,dc=example,dc=com
 ----
-
-*Availability:* Since PKI 11.5
 
 = Creating Replication Agreements =
 
@@ -105,8 +103,6 @@ $ pki-server ca-db-repl-agmt-add \
     secondaryds-to-primaryds
 ----
 
-*Availability:* Since PKI 11.5
-
 = Initializing Replication Agreement =
 
 To initialize the replication agreement on the primary DS:
@@ -119,5 +115,3 @@ $ pki-server ca-db-repl-agmt-init \
     --suffix dc=ca,dc=pki,dc=example,dc=com \
     primaryds-to-secondaryds
 ----
-
-*Availability:* Since PKI 11.5
