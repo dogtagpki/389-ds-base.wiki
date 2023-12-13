@@ -16,7 +16,7 @@ To create a PKI subsystem:
 
 ----
 $ pki-server create
-$ pki-server nss-create --password Secret.123
+$ pki-server nss-create --no-password
 $ pki-server ca-create
 ----
 
