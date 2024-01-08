@@ -55,7 +55,7 @@ $ pki-server ca-db-repl-enable \
     --bind-password Secret.123 \
     --replica-bind-dn "cn=Replication Manager,cn=config" \
     --replica-bind-password Secret.123 \
-    --replica-id=1 \
+    --replica-id 1 \
     --suffix dc=ca,dc=pki,dc=example,dc=com
 ----
 
@@ -68,7 +68,7 @@ $ pki-server ca-db-repl-enable \
     --bind-password Secret.123 \
     --replica-bind-dn "cn=Replication Manager,cn=config" \
     --replica-bind-password Secret.123 \
-    --replica-id=2 \
+    --replica-id 2 \
     --suffix dc=ca,dc=pki,dc=example,dc=com
 ----
 
