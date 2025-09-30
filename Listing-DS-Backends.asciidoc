@@ -1,5 +1,14 @@
 = Listing DS Backends =
 
+To list DS backends using DS tool:
+
+----
+$ dsconf slapd-localhost backend suffix list
+dc=example,dc=com (userroot)
+----
+
+To list DS backends using LDAP tool:
+
 ----
 $ ldapsearch \
     -H ldap://$HOSTNAME:389 \
@@ -7,7 +16,10 @@ $ ldapsearch \
     -w Secret.123 \
     -b "cn=ldbm database,cn=plugins,cn=config" \
     -s one \
-    "(objectClass=nsBackendInstance)"
+    "(objectClass=nsBackendInstance)" \
+    nsslapd-suffix
+dn: cn=userroot,cn=ldbm database,cn=plugins,cn=config
+nsslapd-suffix: dc=example,dc=com
 ----
 
 = Default DS Backend =
